@@ -1,0 +1,33 @@
+name: hft1000-assets
+on:
+  push:
+    branches: [hft1000-assets-temp]
+    paths: ['.github/workflows/hft1000-assets.yml']
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download verified real photos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p photos
+          curl -fL "https://raw.githubusercontent.com/tallyfy/denizen-assets/main/assets-small/TR-1.jpg" -o photos/hagia_sultanahmet.jpg
+          curl -fL "https://raw.githubusercontent.com/tallyfy/denizen-assets/main/assets-small/TR-3.jpg" -o photos/taksim_tram.jpg
+          curl -fL "https://raw.githubusercontent.com/tallyfy/denizen-assets/main/assets-small/TR-4.jpg" -o photos/bosphorus_bridge.jpg
+          curl -fL "https://raw.githubusercontent.com/tallyfy/denizen-assets/main/assets-small/TR-5.jpg" -o photos/galata_tower.jpg
+          curl -fL "https://raw.githubusercontent.com/AtakanYagli/-atanbul/main/assets/balat.jpg" -o photos/balat.jpg
+          curl -fL "https://raw.githubusercontent.com/AtakanYagli/-atanbul/main/assets/ferry.jpg" -o photos/ferry.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/street-food.jpg" -o photos/street_food.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/turkish-cuisine.jpg" -o photos/baklava.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/grand-bazaar.jpg" -o photos/grand_bazaar.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/turkish-coffee.jpg" -o photos/turkish_coffee.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/editorial/hagia-sophia-interior.jpg" -o photos/hagia_interior.jpg
+          curl -fL "https://storage.googleapis.com/goturkiye-tga-local/istanbul-ci-bayakada-4-1920x1080.jpg" -o photos/buyukada.jpg
+          file photos/*
+      - uses: actions/upload-artifact@v6
+        with:
+          name: istanbul-real-photos
+          path: photos
+          if-no-files-found: error
