@@ -1,4 +1,5 @@
 name: hft1000-assets
+# temporary asset collector
 on:
   push:
     branches: [hft1000-assets-temp]
