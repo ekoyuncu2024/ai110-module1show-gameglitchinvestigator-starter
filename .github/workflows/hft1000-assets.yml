@@ -20,11 +20,11 @@ jobs:
           curl -fL "https://raw.githubusercontent.com/tallyfy/denizen-assets/main/assets-small/TR-5.jpg" -o photos/galata_tower.jpg
           curl -fL "https://raw.githubusercontent.com/AtakanYagli/-atanbul/main/assets/balat.jpg" -o photos/balat.jpg
           curl -fL "https://raw.githubusercontent.com/AtakanYagli/-atanbul/main/assets/ferry.jpg" -o photos/ferry.jpg
-          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/street-food.jpg" -o photos/street_food.jpg
-          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/turkish-cuisine.jpg" -o photos/baklava.jpg
-          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/grand-bazaar.jpg" -o photos/grand_bazaar.jpg
-          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/experiences/turkish-coffee.jpg" -o photos/turkish_coffee.jpg
-          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/main/public/images/turkey/editorial/hagia-sophia-interior.jpg" -o photos/hagia_interior.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/master/public/images/turkey/experiences/street-food.jpg" -o photos/street_food.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/master/public/images/turkey/experiences/turkish-cuisine.jpg" -o photos/baklava.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/master/public/images/turkey/experiences/grand-bazaar.jpg" -o photos/grand_bazaar.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/master/public/images/turkey/experiences/turkish-coffee.jpg" -o photos/turkish_coffee.jpg
+          curl -fL "https://raw.githubusercontent.com/ons-sup/DestiGO/master/public/images/turkey/editorial/hagia-sophia-interior.jpg" -o photos/hagia_interior.jpg
           curl -fL "https://storage.googleapis.com/goturkiye-tga-local/istanbul-ci-bayakada-4-1920x1080.jpg" -o photos/buyukada.jpg
           file photos/*
       - uses: actions/upload-artifact@v6
